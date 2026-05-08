@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>💌 Surat Khusus Buat Grace 💕</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Dancing+Script:wght@600;700&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      /* Background Gambar Estetik */
+      background: url('bg.jpg') no-repeat center center/cover;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Lapisan gelap biar teks tetap kebaca jelas */
+    body::before {
+      content: "";
+      position: absolute; inset: 0;
+      background: rgba(0, 0, 0, 0.4); 
+      z-index: 0;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      padding: 35px 25px;
+      border-radius: 30px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+      width: min(560px, 92vw);
+      text-align: center;
+      position: relative;
+      z-index: 1;
+      animation: bounceIn 1s ease-out;
+      border: 1px solid rgba(255,255,255,0.5);
+    }
+
+    @keyframes bounceIn {
+      0% { transform: scale(0.8); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .heart { font-size: 50px; margin-bottom: 5px; animation: heartbeat 1.5s ease-in-out infinite; }
+    @keyframes heartbeat { 0%, 28%, 70% { transform: scale(1); } 14%, 42% { transform: scale(1.2); } }
+
+    h1 {
+      color: #d81b60; font-size: 28px; margin-bottom: 8px; font-weight: 700;
+      font-family: 'Dancing Script', cursive; letter-spacing: 1px;
+    }
+    .sub { color: #555; font-size: 14px; margin-bottom: 20px; font-weight: 400; }
+
+    /* --- BAGIAN AMPLOP 3D --- */
+    .letter-wrap { margin: 10px auto 18px; width: min(420px, 86vw); perspective: 900px; }
+    .letter { width: 100%; height: 220px; position: relative; border-radius: 16px; transform-style: preserve-3d; transition: transform 700ms cubic-bezier(.2,.8,.2,1); }
+    .letter-fly { width: 100%; height: 100%; position: relative; transform-origin: center; }
+
+    .paper-front {
+      position: absolute; inset: 0; border-radius: 16px;
+      background: linear-gradient(180deg, #ffccd5 0%, #ffb3c6 100%);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+    .flap {
+      position: absolute; left: 0; right: 0; top: 0; height: 50%;
+      transform-origin: top center; background: linear-gradient(180deg, #ff8fa3 0%, #ff4d6d 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%); border-top-left-radius: 16px; border-top-right-radius: 16px; z-index: 4;
+    }
+    .seal {
+      position: absolute; left: 50%; top: 30%; width: 45px; height: 45px;
+      transform: translate(-50%, -50%); background: #c9184a; border-radius: 50%;
+      box-shadow: 0 5px 15px rgba(201, 24, 74, 0.4); display: grid; place-items: center; font-size: 22px; color: #fff; z-index: 5;
+    }
+    .paper {
+      position: absolute; left: 15px; right: 15px; top: 30px; height: 180px;
+      background: #fffcfd; border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transform: translateY(48px); opacity: 0; padding: 20px 15px; z-index: 2; display: flex; align-items: center; justify-content: center;
+    }
+
+    /* --- BAGIAN TEXTBOX (MUNCUL SETELAH SURAT DIBUKA) --- */
+    .textbox-overlay {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 25px 20px;
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(201, 24, 74, 0.2);
+      border: 2px dashed #ff8fa3;
+      animation: fadeInBox 0.5s ease-out;
+      margin: 10px auto;
+      width: 100%;
+    }
+    @keyframes fadeInBox { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+    
+    .tb-title { color: #c9184a; font-family: 'Dancing Script', cursive; font-size: 24px; font-weight: 700; margin-bottom: 10px; }
+    .tb-content { color: #444; font-size: 14px; line-height: 1.7; min-height: 80px; display: flex; align-items: center; justify-content: center; }
+
+    .btn-group {
+      display: flex; justify-content: center; gap: 10px; margin-top: 20px;
+    }
+
+    /* Utilities */
+    .hidden { display: none !important; }
+    
+    /* Tombol */
+    .tombol {
+      background: linear-gradient(45deg, #ff4d6d, #c9184a);
+      color: white; border: none; padding: 10px 20px; border-radius: 50px;
+      font-size: 14px; font-weight: 600; cursor: pointer;
+      transition: all 0.3s ease; box-shadow: 0 8px 15px rgba(201, 24, 74, 0.3);
+    }
+    .tombol:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(201, 24, 74, 0.4); }
+    .tombol:disabled { background: #ffb3c6; cursor: not-allowed; transform: none; box-shadow: none; opacity: 0.6; }
+
+    .btn-buka { padding: 14px 30px; font-size: 16px; margin-top: 10px; }
+
+    /* Hujan Emoji & Partikel */
+    .emoji-raining { position: absolute; width: 100%; height: 100%; overflow: hidden; pointer-events: none; inset: 0; z-index: 10; }
+    .emoji { position: absolute; font-size: 20px; animation: float 6s infinite linear; opacity: 0.8; }
+    @keyframes float { 0% { transform: translateY(120vh) rotate(0deg); } 100% { transform: translateY(-20vh) rotate(360deg); } }
+
+    /* STATE ANIMASI SURAT */
+    .state-closed .flap { transform: rotateX(0deg); }
+    .state-closed .paper { transform: translateY(56px); opacity: 0; pointer-events: none; }
+    .state-opening .flap { animation: openFlap 650ms forwards; }
+    .state-opening .paper { transform: translateY(0px); opacity: 1; transition: transform 650ms; }
+    @keyframes openFlap { 0% { transform: rotateX(0deg); z-index:4; } 50% { z-index: 1; } 100% { transform: rotateX(180deg); z-index: 1; } }
+    
+    .state-open .flap { transform: rotateX(180deg); z-index: 1; }
+    .state-open .paper { transform: translateY(0px); opacity: 1; z-index: 3;}
+    
+    .state-closing .flap { animation: closeFlap 520ms forwards; }
+    .state-closing .paper { animation: paperOut 520ms forwards; }
+    @keyframes closeFlap { 0% { transform: rotateX(180deg); z-index: 1; } 50% { z-index: 4; } 100% { transform: rotateX(0deg); z-index: 4; } }
+    @keyframes paperOut { 0% { transform: translateY(0px); opacity: 1; } 100% { transform: translateY(56px); opacity: 0; } }
+
+    .state-flyaway .letter-fly { animation: flyAway 1s ease-in forwards; }
+    @keyframes flyAway { 0% { transform: translateY(0) scale(1); opacity: 1; } 100% { transform: translateY(-300px) rotate(20deg) scale(0.6); opacity: 0; } }
+  </style>
+</head>
+<body>
+  
+  <div class="emoji-raining" id="emojiRain"></div>
+
+  <div class="container" id="app">
+    <div class="heart" id="mainHeart">💌</div>
+    <h1 id="mainTitle">Untuk Grace...</h1>
+    <div class="sub" id="mainSub">Ada paket gombalan khusus buat kamu.</div>
+
+    <div class="letter-wrap" id="letterWrap">
+      <div class="letter state-closed" id="letter">
+        <div class="letter-fly">
+          <div class="paper-front"></div>
+          <div class="flap"></div>
+          <div class="seal">🤍</div>
+          <div class="paper"><h3 style="color:#c9184a; font-family:'Dancing Script', cursive;">Membuka...</h3></div>
+        </div>
+      </div>
+      <button class="tombol btn-buka" id="btnBuka" onclick="openLetter()">Buka Suratnya 🔓</button>
+    </div>
+
+    <div class="textbox-overlay hidden" id="textBoxOverlay">
+      <div class="tb-title" id="tbTitle">Judul</div>
+      <div class="tb-content" id="tbContent">Isi Surat</div>
+      <div class="btn-group">
+        <button class="tombol" id="btnPrev" onclick="prevLetter()">⬅️ Balik</button>
+        <button class="tombol" id="btnNext" onclick="nextLetter()">Lanjut ➡️</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // --- COPYWRITING GOMBAL KOCAK ---
+    const messages = [
+      {
+        title: "Hai Grace! 👋",
+        content: "Ciee yang lagi baca surat. Awas senyum-senyum sendiri, nanti dikira kesurupan loh sama orang rumah 😂"
+      },
+      {
+        title: "Kamu Tau Nggak? 🤔",
+        content: "Ngejar hati kamu itu ibarat main Pokemon, mau nangkep legendary tapi nggak pake Master Ball. Susah, bikin deg-degan, tapi rela diulang terus sampe dapet... eaaa 🏃‍♂️💨"
+      },
+      {
+        title: "Serius Dikit Nih ✨",
+        content: "Bercanda deng wkwk. Tapi serius, makasih ya udah hadir dan kasih warna baru. Aku janji nggak akan pernah jadi orang asing buat kamu. Deal? 🤝"
+      },
+      {
+        title: "Pesan Terakhir 💌",
+        content: "Udah ah gombalnya, ntar kamu gumoh. Jangan lupa makan, jaga kesehatan, dan jangan terlalu kangen aku (eh). I love you, Grace! 💖"
+      }
+    ];
+
+    let index = 0;
+    
+    // Elemen DOM
+    const letterWrap = document.getElementById('letterWrap');
+    const letter = document.getElementById('letter');
+    const btnBuka = document.getElementById('btnBuka');
+    const textBoxOverlay = document.getElementById('textBoxOverlay');
+    const tbTitle = document.getElementById('tbTitle');
+    const tbContent = document.getElementById('tbContent');
+    const btnPrev = document.getElementById('btnPrev');
+    const btnNext = document.getElementById('btnNext');
+
+    function setState(className) {
+      letter.className = `letter ${className}`;
+    }
+
+    // Fungsi pas tombol "Buka Surat" diklik
+    function openLetter() {
+      btnBuka.classList.add('hidden');
+      setState('state-opening');
+      
+      // Tunggu animasi amplop kebuka, baru ilangin suratnya & munculin textbox
+      setTimeout(() => {
+        setState('state-open');
+        letterWrap.classList.add('hidden');
+        textBoxOverlay.classList.remove('hidden');
+        renderMessage();
+      }, 700);
+    }
+
+    // Nampilin isi pesan sesuai index
+    function renderMessage() {
+      // Efek ganti teks biar smooth
+      tbContent.style.opacity = 0;
+      setTimeout(() => {
+        tbTitle.innerHTML = messages[index].title;
+        tbContent.innerHTML = messages[index].content;
+        tbContent.style.opacity = 1;
+      }, 200);
+
+      // Logika Tombol Prev
+      btnPrev.disabled = index === 0;
+
+      // Logika Tombol Next / Tutup
+      if (index === messages.length - 1) {
+        btnNext.innerHTML = "Tutup Surat 💌";
+      } else {
+        btnNext.innerHTML = "Lanjut ➡️";
+      }
+    }
+
+    function nextLetter() {
+      if (index === messages.length - 1) {
+        closeLetter(); // Kalau udah pesan terakhir, tutup suratnya
+      } else {
+        index++;
+        renderMessage();
+      }
+    }
+
+    function prevLetter() {
+      if (index > 0) {
+        index--;
+        renderMessage();
+      }
+    }
+
+    // Fungsi pas tombol "Tutup Surat" diklik
+    function closeLetter() {
+      // 1. Hilangkan Textbox
+      textBoxOverlay.classList.add('hidden');
+      
+      // 2. Munculkan Amplop Lagi (dalam posisi masih kebuka)
+      letterWrap.classList.remove('hidden');
+      
+      // 3. Jalankan animasi nutup
+      setState('state-closing');
+      document.getElementById('mainTitle').innerHTML = "Sampai Jumpa... ✨";
+      document.getElementById('mainSub').innerHTML = "Suratnya aku simpen lagi ya!";
+      document.getElementById('mainHeart').innerHTML = "🚀";
+
+      // 4. Setelah nutup, terbang!
+      setTimeout(() => {
+        setState('state-closed');
+        setTimeout(() => {
+          setState('state-flyaway');
+        }, 300);
+      }, 600);
+    }
+
+    // Hujan Partikel Estetik
+    setInterval(() => {
+      const emojis = ['✨', '🌸', '🤍', '💖'];
+      const em = document.createElement('div');
+      em.className = 'emoji';
+      em.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+      em.style.left = Math.random() * 100 + '%';
+      em.style.animationDuration = (Math.random() * 3 + 5) + 's';
+      document.getElementById('emojiRain').appendChild(em);
+      setTimeout(() => em.remove(), 8000);
+    }, 400);
+
+  </script>
+</body>
+</html>
